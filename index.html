@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teakitaka | Craft Tea & Good Company</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --primary: #2d4f3e;
+      --accent: #d97742;
+      --text: #1f2421;
+      --muted: #5c6660;
+      --border: #e6e2da;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem 4rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e8efe9;
+      color: var(--primary);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.15;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      max-width: 580px;
+      margin: 0 auto 2rem;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      background: #223d30;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+
+    /* Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card h3 {
+      margin: 0.4rem 0 0.6rem;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .price {
+      margin-top: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* About Banner */
+    .about-box {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 16px;
+      padding: 3rem 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .about-box h2 {
+      font-size: 1.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .about-box p {
+      color: #d9e4de;
+    }
+
+    /* Contact Form */
+    .contact-wrap {
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: var(--bg);
+    }
+
+    input:focus, textarea:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    #form-status {
+      margin-top: 0.9rem;
+      font-size: 0.9rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">teaki<span>taka</span></a>
+      <nav>
+        <a href="#blends">Blends</a>
+        <a href="#about">Story</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="badge">Handcrafted Tea &amp; Easy Conversations</div>
+      <h1>Great tea, passed effortlessly from cup to cup.</h1>
+      <p>Small-batch loose leaf blends and refreshing sparkling brews crafted to keep the conversation flowing.</p>
+      <a href="#blends" class="btn">Explore Our Blends</a>
+    </div>
+
+    <section id="blends">
+      <h2 class="section-title">Signature Blends</h2>
+      <p class="section-sub">Carefully sourced leaves blended for everyday focus and refreshment.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="card-tag">Single Origin</div>
+          <h3>First Flush Darjeeling</h3>
+          <p>Light, floral, and crisp with delicate muscatel notes harvested from high-altitude gardens.</p>
+          <div class="price">₹349 / 100g</div>
+        </div>
+        <div class="card">
+          <div class="card-tag">Sparkling Infusion</div>
+          <h3>Chamomile Peach Spritz</h3>
+          <p>Zero-sugar botanical cold brew infused with calming chamomile flowers and sun-ripened peach.</p>
+          <div class="price">₹149 / Bottle</div>
+        </div>
+        <div class="card">
+          <div class="card-tag">House Classic</div>
+          <h3>Spiced Cardamom Chai</h3>
+          <p>Bold Assam black tea balanced with crushed green cardamom, ginger root, and warm cloves.</p>
+          <div class="price">₹299 / 150g</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="about-box">
+        <div>
+          <h2>Why Teakitaka?</h2>
+          <p>Inspired by the rhythm of quick, effortless passing on the pitch, Teakitaka brings people together over honest, uncluttered tea. No artificial flavors—just clean leaves and good company.</p>
+        </div>
+        <div>
+          <p><strong>Freshly Packed:</strong> Sealed in small batches to lock in natural aroma.</p>
+          <p style="margin-top: 0.75rem;"><strong>Direct Sourcing:</strong> Partnered with sustainable estates for peak seasonal harvests.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-sub">Questions about wholesale, custom blends, or orders? Drop us a note.</p>
+      <div class="contact-wrap">
+        <form id="contact-form">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="How can we help?" required></textarea>
+          </div>
+          <button type="submit" class="btn">Send Message</button>
+          <div id="form-status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> Teakitaka (www.teakitaka.com). All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("contact-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      document.getElementById("form-status").textContent =
+        "Thanks, " + name + "! Your message has been received.";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
